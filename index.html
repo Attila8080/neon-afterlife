@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neon Afterlife</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+  <!-- PeerJS: browser-to-browser online play (exposes a global `Peer`) -->
+  <script src="vendor/peerjs.min.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- CRT scanline overlay, switched on/off per theme -->
+  <div id="scanlines" class="hidden"></div>
+  <div id="vignette"></div>
+  <div id="damage"></div>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"><span></span><span></span><span></span><span></span></div>
+    <div id="hitmarker"></div>
+    <div id="roomcode"></div>
+    <div id="killfeed"></div>
+    <div id="health"><div id="healthbar"><div id="healthfill"></div></div><span id="healthnum">100</span></div>
+    <div id="ammo"><span id="ammonum">24</span><small>/ 24</small></div>
+    <div id="scoreline"></div>
+    <div id="center-msg"></div>
+    <div id="scoreboard" class="hidden"></div>
+    <div id="hint"></div>
+  </div>
+
+  <!-- Main menu -->
+  <div id="menu" class="panel">
+    <h1 class="logo">NEON<br /><span>AFTERLIFE</span></h1>
+    <p class="tag">4 ghosts. 1 haunted arcade. Online, up to 4 players.</p>
+
+    <label>Your name <input id="name" maxlength="12" placeholder="Ghost" /></label>
+
+    <div class="row">
+      <span class="label">Map</span>
+      <div id="maps" class="choices"></div>
+    </div>
+
+    <label class="check"><input id="bots" type="checkbox" checked /> Fill empty spots with bots</label>
+
+    <div class="buttons">
+      <button id="btn-host" class="big">Host online game</button>
+      <div class="join">
+        <input id="joincode" maxlength="4" placeholder="CODE" autocomplete="off" />
+        <button id="btn-join" class="big">Join</button>
+      </div>
+      <button id="btn-practice">Practice vs bots (offline)</button>
+      <button id="btn-settings">Settings</button>
+    </div>
+    <p id="menu-status"></p>
+    <p class="controls-help">
+      <b>PC:</b> WASD move · Mouse aim · Click shoot · Space jump · Shift sprint · R reload · Tab scores · Esc pause<br />
+      <b>Controller:</b> L-stick move · R-stick aim · RT shoot · LT zoom · A jump · X reload · L-stick click sprint · View scores · Menu pause
+    </p>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="panel hidden">
+    <h2>Settings</h2>
+    <label>Mouse sensitivity <input id="set-mouse" type="range" min="0.2" max="3" step="0.05" /></label>
+    <label>Controller look speed <input id="set-stick" type="range" min="0.3" max="3" step="0.05" /></label>
+    <label class="check"><input id="set-invert" type="checkbox" /> Invert look up/down</label>
+    <label>Graphics
+      <select id="set-quality">
+        <option value="high">High (glow on)</option>
+        <option value="low">Low (faster, for older devices)</option>
+      </select>
+    </label>
+    <label>Volume <input id="set-volume" type="range" min="0" max="1" step="0.05" /></label>
+    <button id="btn-settings-back" class="big">Back</button>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause" class="panel hidden">
+    <h2>Paused</h2>
+    <p id="pause-code"></p>
+    <button id="btn-resume" class="big">Resume</button>
+    <button id="btn-pause-settings">Settings</button>
+    <button id="btn-leave">Leave game</button>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
