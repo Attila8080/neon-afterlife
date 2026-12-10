@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Neon Afterlife</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="css/style.css" />
@@ -39,6 +41,10 @@
     <div id="hint"></div>
   </div>
 
+  <!-- Phone / tablet controls (filled in by src/touch.js) -->
+  <div id="touch" class="hidden"></div>
+  <div id="rotate">Turn your phone sideways to play</div>
+
   <!-- Main menu -->
   <div id="menu" class="panel">
     <h1 class="logo">NEON<br /><span>AFTERLIFE</span></h1>
@@ -65,7 +71,8 @@
     <p id="menu-status"></p>
     <p class="controls-help">
       <b>PC:</b> WASD move · Mouse aim · Click shoot · Space jump · Shift sprint · R reload · Tab scores · Esc pause<br />
-      <b>Controller:</b> L-stick move · R-stick aim · RT shoot · LT zoom · A jump · X reload · L-stick click sprint · View scores · Menu pause
+      <b>Controller:</b> L-stick move · R-stick aim · RT shoot · LT zoom · A jump · X reload · L-stick click sprint · View scores · Menu pause<br />
+      <b>Phone:</b> drag left side to move · drag right side to aim · hold FIRE (drag it to aim too) · JUMP · R reload · ZOOM
     </p>
   </div>
 
@@ -73,7 +80,7 @@
   <div id="settings" class="panel hidden">
     <h2>Settings</h2>
     <label>Mouse sensitivity <input id="set-mouse" type="range" min="0.2" max="3" step="0.05" /></label>
-    <label>Controller look speed <input id="set-stick" type="range" min="0.3" max="3" step="0.05" /></label>
+    <label>Controller / touch look speed <input id="set-stick" type="range" min="0.3" max="3" step="0.05" /></label>
     <label class="check"><input id="set-invert" type="checkbox" /> Invert look up/down</label>
     <label>Graphics
       <select id="set-quality">

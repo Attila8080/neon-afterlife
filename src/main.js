@@ -11,6 +11,7 @@ import { Sound } from './effects.js';
 import { Game } from './game.js';
 import { HostNet, ClientNet } from './net.js';
 import { WEAPON } from './config.js';
+import { TouchControls, isTouchDevice } from './touch.js';
 
 const $ = (id) => document.getElementById(id);
 const isXbox = /Xbox/i.test(navigator.userAgent);
@@ -65,6 +66,9 @@ addEventListener('resize', () => {
 // ---------------------------------------------------------------- systems
 const input = new Input(renderer.domElement, settings);
 const nav = new MenuNav(input);
+const touch = isTouchDevice() ? new TouchControls(settings) : null;
+input.touch = touch;
+if (touch) document.body.classList.add('touch');
 const hud = new Hud();
 const sound = new Sound();
 sound.volume = settings.volume;
@@ -88,7 +92,8 @@ let settingsReturn = 'menu';
 function showPanel(id) {
   for (const p of ['menu', 'settings', 'pause']) $(p).classList.toggle('hidden', p !== id);
   const panel = id && $(id);
-  if (panel) setTimeout(() => nav.focusables(panel)[0]?.focus(), 0);
+  // Pre-select the first button for controllers (not on phones, where it would pop up the keyboard)
+  if (panel && !touch) setTimeout(() => nav.focusables(panel)[0]?.focus(), 0);
 }
 
 function status(text) { $('menu-status').textContent = text; }
@@ -128,13 +133,15 @@ function enterGame() {
   showPanel(null);
   input.enabled = true;
   input.reset();
-  if (!input.usingPad) input.lockPointer();
-  hud.setHint(input.usingPad ? '' : 'Click to aim with the mouse');
+  touch?.show(true);
+  if (!input.usingPad && !touch) input.lockPointer();
+  hud.setHint(input.usingPad || touch ? '' : 'Click to aim with the mouse');
   setTimeout(() => hud.setHint(''), 5000);
 }
 
 function leaveGame(message = '') {
   game.stop();
+  touch?.show(false);
   input.enabled = false;
   input.unlockPointer();
   state = 'menu';
@@ -234,6 +241,7 @@ $('set-quality').onchange = (e) => {
 function pause() {
   if (state !== 'playing') return;
   state = 'paused';
+  touch?.show(false);
   input.unlockPointer();
   showPanel('pause');
 }
@@ -241,7 +249,8 @@ function resume() {
   state = 'playing';
   input.reset();
   showPanel(null);
-  if (!input.usingPad) input.lockPointer();
+  touch?.show(true);
+  if (!input.usingPad && !touch) input.lockPointer();
 }
 $('btn-resume').onclick = resume;
 $('btn-leave').onclick = () => leaveGame('');

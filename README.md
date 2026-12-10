@@ -27,6 +27,8 @@ A link like `.../index.html?join=ABCD` opens the menu with the code already type
 | Scores | Tab | View button |
 | Pause | Esc | Menu button |
 
+**On a phone or tablet** (hold it sideways): drag on the left half to move, drag on the right half to aim, hold **FIRE** (you can drag on it to aim while shooting), tap **JUMP**, **R** to reload and **ZOOM** to zoom. Push the move stick all the way forward to sprint.
+
 In menus a controller works too: D-pad or stick to move, A to press, B to go back.
 
 ## Running it yourself
@@ -101,6 +103,7 @@ weapon damage, fire rate, magazine size and so on.
 - `src/game.js`: match rules, shooting, scoring, online sync
 - `src/net.js`: online connection (host and join)
 - `src/input.js`: keyboard, mouse and controller (including the Xbox Edge fix)
+- `src/touch.js`: on-screen controls for phones and tablets
 - `src/player.js`: movement and collision
 - `src/bots.js`: computer players
 - `src/world.js`, `src/materials.js`: builds the map and its materials

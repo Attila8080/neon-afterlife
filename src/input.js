@@ -147,6 +147,8 @@ export class Input {
       this.prevPad = pad.buttons.map((b) => b.pressed || b.value > 0.4);
     }
 
+    if (this.touch) this.touch.apply(out);
+
     if (s.invertY) out.lookY = -out.lookY;
     const len = Math.hypot(out.moveX, out.moveY);
     if (len > 1) { out.moveX /= len; out.moveY /= len; }

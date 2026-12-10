@@ -140,3 +140,54 @@ button:active { transform: scale(0.97); }
 #scoreboard th, #scoreboard td { padding: 6px 10px; text-align: left; }
 #scoreboard th { opacity: 0.7; font-size: 14px; }
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+
+/* ---------- Phone / tablet controls ---------- */
+body { touch-action: none; -webkit-touch-callout: none; }
+#touch { position: fixed; inset: 0; z-index: 12; }
+.t-zone { position: absolute; top: 0; bottom: 0; touch-action: none; }
+.t-left { left: 0; width: 45%; }
+.t-right { right: 0; width: 55%; }
+.t-stick {
+  position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; pointer-events: none;
+  border: 2px solid rgba(255,255,255,0.45); border-radius: 50%; background: rgba(255,255,255,0.06);
+}
+.t-knob {
+  position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; border-radius: 50%;
+  background: var(--accent2); opacity: 0.75; box-shadow: 0 0 12px var(--accent2); transform: translate(-50%, -50%);
+}
+.t-btn {
+  position: absolute; border-radius: 50%; padding: 0; font-weight: bold; font-size: 14px;
+  background: rgba(10, 4, 24, 0.45); border: 2px solid rgba(255,255,255,0.5); color: #fff;
+  touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+.t-btn.down, .t-btn.on { border-color: var(--accent2); box-shadow: 0 0 14px var(--accent2); background: rgba(34,243,255,0.2); }
+.t-fire { width: 96px; height: 96px; right: calc(28px + env(safe-area-inset-right)); bottom: 40px; font-size: 18px; border-color: var(--accent); }
+.t-jump { width: 66px; height: 66px; right: calc(140px + env(safe-area-inset-right)); bottom: 26px; }
+.t-reload { width: 54px; height: 54px; right: calc(40px + env(safe-area-inset-right)); bottom: 152px; }
+.t-aim { width: 62px; height: 62px; right: calc(134px + env(safe-area-inset-right)); bottom: 112px; font-size: 12px; }
+.t-pause { width: 44px; height: 44px; left: 50%; top: 56px; margin-left: -22px; font-size: 14px; }
+
+/* Make room for the buttons */
+body.touch #ammo { right: auto; left: 24px; bottom: 62px; font-size: 30px; }
+body.touch #health { bottom: 22px; }
+body.touch #healthbar { width: 150px; }
+body.touch .panel { padding: 16px 18px; }
+body.touch .logo { font-size: 32px; }
+
+#rotate { display: none; }
+@media (orientation: portrait) {
+  body.touch #rotate {
+    display: flex; position: fixed; inset: 0; z-index: 50; align-items: center; justify-content: center;
+    background: rgba(5,1,13,0.94); font-size: 22px; text-align: center; padding: 30px; color: var(--accent2);
+  }
+}
+
+/* Short screens (phones held sideways): squeeze the menu */
+@media (max-height: 500px) {
+  .tag, .controls-help { display: none; }
+  .choice { min-width: 0; padding: 8px; }
+  .choice { font-size: 0; }
+  .choice b { font-size: 14px; }
+  button.big { padding: 9px; font-size: 16px; }
+  .panel { gap: 7px; }
+}
